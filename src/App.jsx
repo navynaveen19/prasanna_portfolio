@@ -7,13 +7,52 @@ function App() {
   const [stats, setStats] = useState({ clients: 0, years: 0, success: 0 })
   const serviceCardsRef = useRef([])
   const statsRef = useRef(null)
+  const sectionsRef = useRef([])
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
+
+      // Parallax effect for hero
+      const hero = document.querySelector('.hero')
+      if (hero) {
+        const scrolled = window.pageYOffset
+        hero.style.transform = `translateY(${scrolled * 0.5}px)`
+      }
     }
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  useEffect(() => {
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-in')
+        }
+      })
+    }, observerOptions)
+
+    // Observe all sections
+    const sections = document.querySelectorAll('section')
+    sections.forEach((section) => {
+      observer.observe(section)
+    })
+
+    // Observe service cards
+    const serviceCards = document.querySelectorAll('.service-card')
+    serviceCards.forEach((card, index) => {
+      card.style.animationDelay = `${index * 0.1}s`
+      observer.observe(card)
+    })
+
+    return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
@@ -195,11 +234,8 @@ function App() {
           </div>
           <h1 className="hero-title">
             <span className="name-highlight">Prasanna Kumar Reddy Bodireddi</span>
-            <br />
             <span className="hero-designation">Chartered Accountant</span>
-            <br />
             <span className="gradient-text">Expert Financial Solutions</span>
-            <br />
             <span className="subtitle">for Your Business Success</span>
           </h1>
           <p className="hero-description">
@@ -234,9 +270,12 @@ function App() {
       {/* About Section */}
       <section id="about" className="about">
         <div className="container">
-          <div className="section-header">
+          <div className="section-header about-header">
             <span className="section-tag">About Me</span>
             <h2 className="section-title">Your Trusted Financial Partner</h2>
+            <p className="section-subtitle">
+              Experienced Chartered Accountant dedicated to providing exceptional financial services
+            </p>
           </div>
           <div className="about-content">
             <div className="about-text">
