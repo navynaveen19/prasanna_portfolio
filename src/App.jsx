@@ -82,13 +82,13 @@ function App() {
         const rect = card.getBoundingClientRect()
         const x = e.clientX - rect.left
         const y = e.clientY - rect.top
-        
+
         const centerX = rect.width / 2
         const centerY = rect.height / 2
-        
+
         const rotateX = (y - centerY) / 15
         const rotateY = (centerX - x) / 15
-        
+
         if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
           card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`
         }
@@ -157,9 +157,9 @@ function App() {
         <div className="nav-container">
           <div className="logo">
             <div className="profile-photo-container">
-              <img 
-                src={profileImage} 
-                alt="Prasanna Kumar Reddy Bodireddi" 
+              <img
+                src={profileImage}
+                alt="Prasanna Kumar Reddy Bodireddi"
                 className="profile-photo"
               />
             </div>
@@ -203,8 +203,8 @@ function App() {
             <span className="subtitle">for Your Business Success</span>
           </h1>
           <p className="hero-description">
-            Transform your financial challenges into opportunities. As your trusted CA partner, 
-            I deliver comprehensive accounting, taxation, and financial advisory services that 
+            Transform your financial challenges into opportunities. As your trusted CA partner,
+            I deliver comprehensive accounting, taxation, and financial advisory services that
             drive growth and ensure compliance.
           </p>
           <div className="hero-buttons">
@@ -246,15 +246,15 @@ function App() {
                 <p className="about-sub-credentials">ICAI Certified | Financial Expert</p>
               </div>
               <p className="about-description">
-                With over 15 years of experience as a qualified Chartered Accountant, I specialize 
-                in providing comprehensive financial solutions tailored to your unique business needs. 
+                With over 15 years of experience as a qualified Chartered Accountant, I specialize
+                in providing comprehensive financial solutions tailored to your unique business needs.
                 My expertise spans across taxation, auditing, compliance, and strategic financial planning.
               </p>
               <p className="about-description">
-                I am committed to delivering excellence and ensuring that your financial matters are 
-                handled with the utmost professionalism and attention to detail. Whether you're a 
-                startup looking to establish strong financial foundations or an established business 
-                seeking to optimize operations, I provide personalized services to help you achieve 
+                I am committed to delivering excellence and ensuring that your financial matters are
+                handled with the utmost professionalism and attention to detail. Whether you're a
+                startup looking to establish strong financial foundations or an established business
+                seeking to optimize operations, I provide personalized services to help you achieve
                 your financial goals.
               </p>
               <div className="about-features">
@@ -282,9 +282,9 @@ function App() {
                 <div className="card-content">
                   <div className="about-profile-image-container">
                     <div className="profile-image-wrapper">
-                      <img 
-                        src={profileImage} 
-                        alt="Prasanna Kumar Reddy Bodireddi - Chartered Accountant" 
+                      <img
+                        src={profileImage}
+                        alt="Prasanna Kumar Reddy Bodireddi - Chartered Accountant"
                         className="about-profile-image"
                       />
                     </div>
@@ -315,8 +315,8 @@ function App() {
           </div>
           <div className="services-grid">
             {services.map((service, index) => (
-              <div 
-                key={index} 
+              <div
+                key={index}
                 className="service-card"
                 ref={(el) => (serviceCardsRef.current[index] = el)}
                 onMouseLeave={(e) => {
@@ -345,8 +345,8 @@ function App() {
             <h2 className="section-title">Let's Work Together</h2>
             <p className="section-subtitle">
               Ready to transform your finances? Get in touch for a free consultation today
-        </p>
-      </div>
+            </p>
+          </div>
           <div className="contact-content">
             <div className="contact-row">
               <div className="contact-info">
@@ -386,9 +386,9 @@ function App() {
               <div className="contact-icon">📍</div>
               <h3>Office Address</h3>
               <p>123 Business Tower, 5th Floor<br />
-              MG Road, Koramangala<br />
-              Bangalore - 560095<br />
-              Karnataka, India</p>
+                MG Road, Koramangala<br />
+                Bangalore - 560095<br />
+                Karnataka, India</p>
             </div>
           </div>
         </div>
